@@ -6,9 +6,9 @@ The deployment pipeline for talend harvesters describes the steps that need to b
 
 Currently, Project Officers (POs) have access to Jenkins in order to deploy harvesters (as described in section 4.6.1 in the documentation). However, the proposed change to provide access for POs to modify databags within the chef-private repository, which is currently performed by developers. This will mean that harvester deployments can be conducted autonomously of the development team. The following points are noteworthy:
 
-* We want to avoid adding an additional git repository for this task in favour of providing access to the current chef-private repo, due to the increased risk of errors in coordinating between multiple repositories.
+* We want to avoid adding an additional git repository for this task in favour of providing access to the current chef-private repo, due to the increased risk of errors in coordinating between multiple repositories (see https://github.com/aodn/harvesters/issues/154)
 * There is an opportunity to tidy up the databag structure with respect to DB connection details and metadata parameters, which are consistent between harvester context params.
-* The pull request based source control system used in the harvesters repo should also apply here. 
+* The pull request based source control system used in the harvesters repo should also apply here.
 
 The development team will provide support and guidance for the use of jenkins and chef-private. 
  
