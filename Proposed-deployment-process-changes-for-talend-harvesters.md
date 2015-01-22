@@ -10,6 +10,6 @@ Currently, Project Officers (POs) have access to Jenkins in order to deploy harv
 * There is an opportunity to tidy up the databag structure with respect to DB connection details and metadata parameters, which are consistent between harvester context params.
 * The pull request based source control system used in the harvesters repo should also apply here. 
 
-The development team will provide support and guidance for the use 
+The development team will provide support and guidance for the use of jenkins and chef-private. 
  
 
