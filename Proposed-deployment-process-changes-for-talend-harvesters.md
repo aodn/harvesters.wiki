@@ -25,5 +25,13 @@ There are two pathways to solve this problem identified so far:
     * Advantage: can easily rework the existing databag structure to reduce repetition and improve consistency (for example, there are a large amount of repeated terms within databags that could be consolidated and a consistent naming scheme can be introduced).
     * Disadvantage: corollary of advantage in part 1. Increased risk of errors in maintaining 3 concurrent repos.
 
+3. Split config in to chef config and talend config
+i.e. analyse what configuration "belongs" in chef, and what "belongs" with the harvester code, and migrate config following this.  Config that harvester authors need to change goes in harvester repo (which they obviously already have access to).  Favour convention over configuration where possible to cut down on the number of configuration elements (e.g. for database, schema names)
+
+    * Advantage: no need to open up chef-private
+    * Advantage: no added complication from additional git repos
+    * Advantage: logical separation of configuration "categories"
+    * Disadvantage: more work than (1) and (2)
+    * Disadvantage: may not even be possible?
  
 
