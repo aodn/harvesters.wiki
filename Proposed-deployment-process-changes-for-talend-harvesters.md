@@ -4,12 +4,26 @@ The deployment pipeline for talend harvesters describes the steps that need to b
 
 # Proposed Changes to the Pipeline #
 
-Currently, Project Officers (POs) have access to Jenkins in order to deploy harvesters (as described in section 4.6.1 in the documentation). However, the proposed change to provide access for POs to modify databags within the chef-private repository, which is currently performed by developers. This will mean that harvester deployments can be conducted autonomously of the development team. The following points are noteworthy:
+Currently, two Project Officers (Loz and Xavier) have access to Jenkins in order to deploy harvesters (as described in section 4.6.1 in the documentation). However, the proposed change to provide access for POs to modify databags within the chef-private repository, which is currently performed by developers. This will mean that harvester deployments can be conducted autonomously of the development team. The following chef files need to be accessible in order to deploy a new harvester from scratch. Not all of these files need to be accessed to update an existing harvester:
 
-* We want to avoid adding an additional git repository for this task in favour of providing access to the current chef-private repo, due to the increased risk of errors in coordinating between multiple repositories (see https://github.com/aodn/harvesters/issues/154)
-* There is an opportunity to tidy up the databag structure with respect to DB connection details and metadata parameters, which are consistent between harvester context params.
-* The pull request based source control system used in the harvesters repo should also apply here.
+* data_bags/imos_artifacts/harvester_name.json (most commonly updated).
+* data_bags/node/14-nsp-mel.emii.org.au.json and data_bags/node/9-nsp-mel.emii.org.au.json.
+* data_bags/talend/harvester_name.json
+* data_bags/postgresql_roles/dbprod_main_rc.json and data_bags/postgresql_roles/dbprod_main.json
+* data_bags/postgresql_databases/harvest_rc.json and data_bags/postgresql_databases/harvest.json
 
-The development team will provide support and guidance for the use of jenkins and chef-private. 
+There are two pathways to solve this problem identified so far:
+
+1.  We provide complete access to the current chef-private repo to two members of the PO team. 
+
+    * Advantage: reducing risk of errors in coordinating between multiple repositories (see https://github.com/aodn/harvesters/issues/154). 
+    * Disadvantage: opening all NSP access passwords to two new users. From a dba perspective, this is a major problem. For example, if the users leave for whatever reason, ALL passwords must be changed. 
+
+2. We create another chef-private PO specific repo with access to only the files defined above.
+    
+    * Advantage: reduces password access problem as described above.
+    * Advantage: can easily rework the existing databag structure to reduce repetition and improve consistency (for example, there are a large amount of repeated terms within databags that could be consolidated and a consistent naming scheme can be introduced).
+    * Disadvantage: corollary of advantage in part 1. Increased risk of errors in maintaining 3 concurrent repos.
+
  
 
