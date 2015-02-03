@@ -34,4 +34,9 @@ i.e. analyse what configuration "belongs" in chef, and what "belongs" with the h
     * Disadvantage: more work than (1) and (2)
     * Disadvantage: may not even be possible?
  
+4. No access to password and schemas, but blow away Talend databags in chef-private altogether and run context parameters directly from within the Talend harvester.
+
+    * Advantage: no duplication.
+    * Advantage: no need to open up chef-private.
+    * Disadvantage: context params would need to be injected for RC and Production environments. May not even be possible and will certainly be the most additional work for dev team.
 
