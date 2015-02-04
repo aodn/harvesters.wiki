@@ -17,7 +17,7 @@ There are two pathways to solve this problem identified so far:
 1.  We provide complete access to the current chef-private repo to two members of the PO team. 
 
     * Advantage: reducing risk of errors in coordinating between multiple repositories (see https://github.com/aodn/harvesters/issues/154). 
-    * Disadvantage: opening all NSP access passwords to two new users. From a dba perspective, this is a major problem. For example, if the users leave for whatever reason, ALL passwords must be changed. 
+    * Disadvantage: opening all NSP access passwords to two new users is a major problem. For example, if the users leave for whatever reason, ALL passwords must be changed. Since jenkins (other?) private keys are stored in chef, this also gives PO sudo root access to all NSP, Nectar, AWS instances. 
 
 2. We create another chef-private PO specific repo with access to only the files defined above.
     
